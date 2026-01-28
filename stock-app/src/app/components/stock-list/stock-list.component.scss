@@ -1,0 +1,177 @@
+@use '../../../assets/scss/variables' as v;
+@use '../../../assets/scss/mixins' as m;
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.card {
+  flex-basis: 10%;
+  justify-items: center;
+  border: 1px solid v.$border-color;
+  padding: 14px;
+  border-radius: v.$radius;
+  background: v.$card-bg;
+  box-shadow: v.$shadow;
+  transition: 0.3s;
+  color: v.$text-color;
+
+  &.disabled {
+    background-color: v.$disabled-card-bg !important;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    color: v.$text-color;
+    justify-content: space-between;
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    text-align: center;
+    gap: .8rem;
+    font-size: 18px;
+    .info{
+      span{
+        font-size: 16px;
+        font-weight: bold;
+      }
+    }
+    .price{
+      font-size: 23px;
+    }
+  }
+}
+
+// ================= RESPONSIVE =================
+@include m.responsive(mobile) {
+  .container{
+    gap: 1rem;
+  }
+  .card {
+    flex: 1 1 100%;
+  }
+
+  .info{
+    display: flex;
+    gap: 1rem;
+  }
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+@include m.responsive(desktop) {
+  .desktop-only {
+    display: block;
+  }
+}
+
+/* switch button */
+.switch {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 32px;
+  margin-top: 12px;
+
+  input {
+    display: none;
+  }
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: v.$disabled-slider-bg;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 12px;
+  font-weight: bold;
+  color: v.$white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background-color: gray;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: 0.3s;
+  z-index: 2;
+}
+
+.on {
+  opacity: 0;
+}
+
+.off {
+  opacity: 1;
+}
+
+/* When toggle is ON */
+input:checked + .slider {
+  background:v.$enabled-slider-bg;
+}
+
+input:checked + .slider::before {
+  transform: translateX(40px);
+  background: v.$slider-on;
+}
+
+/* SHOW ON */
+input:checked + .slider .on {
+  opacity: 1;
+  color: v.$slider-on;
+}
+
+/* HIDE OFF */
+input:checked + .slider .off {
+  display: none;
+}
+
+/* loading */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 10px;
+  font-size: 14px;
+  color: #555;
+  p{
+    font-size: 22px;
+  }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ddd;
+    border-top: 4px solid v.$card-bg;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.error {
+  color: red;
+  font-weight: bold;
+}

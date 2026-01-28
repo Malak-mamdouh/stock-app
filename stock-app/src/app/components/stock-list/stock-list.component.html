@@ -1,0 +1,47 @@
+<div class="container">
+  <ng-container *ngIf="stocks()?.length !== 0">
+    <div class="card"
+          *ngFor="let s of stocks()"
+          [class.disabled]="!s.enabled">
+
+        <div class="header">
+          <h2>{{ s.symbol }}</h2>
+        </div>
+
+        <div class="grid">
+          <div class="price"> ${{ s.price}}</div>
+
+          <div class="info"> <span>Day High:</span>
+          <div>${{ s.dayHigh  }}</div>
+          </div>
+
+          <div class="info"> <span>Day Low:</span>
+            <div> ${{ s.dayLow }}</div>
+          </div> 
+
+          <div class="desktop-only info"> <span>52W High:</span>
+            <div>${{ s.week52High }}</div>
+          </div>
+
+          <div class="desktop-only info"> <span>52W Low:</span>
+            <div>${{ s.week52Low }}</div>
+          </div>
+
+        </div>
+        <label class="switch">
+            <input type="checkbox" [checked]="s.enabled" (change)="toggleBtn(s.symbol)">
+            <span class="slider">
+              <span class="on">ON</span>
+              <span class="off">OFF</span>
+            </span>
+        </label>
+      </div>
+  </ng-container>
+  <div *ngIf="!error() && loading()" class="loader-container">
+    <div class="spinner"></div>
+    <p>Loading stock data...</p>
+  </div>
+  <div *ngIf="error()" >
+    <p class="error">{{ error()}}</p>
+  </div>  
+</div>
